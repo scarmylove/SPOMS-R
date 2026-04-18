@@ -40,12 +40,6 @@ MANIFEST
 .env.*.local
 
 # Application
-data/users.json
-data/orders.json
-data/payments.json
-data/suppliers.json
-data/feedback.json
-data/settings.json
 static/images/uploads/
 static/images/user_*
 static/images/bg_*
