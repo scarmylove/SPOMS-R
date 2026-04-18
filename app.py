@@ -7,10 +7,25 @@ from datetime import datetime, timedelta
 import hashlib
 
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'spoms-secret-2026')
+app.config.from_object('config.Config')
 
 os.makedirs('data', exist_ok=True)
 os.makedirs('static/images', exist_ok=True)
+
+
+def ensure_json_files():
+    files = {
+        'users.json': [],
+        'suppliers.json': [],
+        'orders.json': [],
+        'payments.json': [],
+        'feedback.json': [],
+        'settings.json': default_settings()
+    }
+    for filename, default_data in files.items():
+        path = os.path.join('data', filename)
+        if not os.path.exists(path):
+            save_json(filename, default_data)
 
 
 def load_json(f):
@@ -44,16 +59,33 @@ def default_settings():
     }
 
 
+ensure_json_files()
+
 def load_settings():
     settings = load_json('settings.json')
     if not isinstance(settings, dict) or not settings:
         settings = default_settings()
+        save_json('settings.json', settings)
+    elif validate_settings_files(settings):
         save_json('settings.json', settings)
     return settings
 
 
 def save_settings(settings):
     save_json('settings.json', settings)
+
+
+def validate_settings_files(settings):
+    changed = False
+    logo_file = os.path.join('static', settings.get('logo', ''))
+    bg_file = os.path.join('static', settings.get('homepage_background', ''))
+    if not os.path.exists(logo_file):
+        settings['logo'] = default_settings()['logo']
+        changed = True
+    if not os.path.exists(bg_file):
+        settings['homepage_background'] = default_settings()['homepage_background']
+        changed = True
+    return changed
 
 
 @app.context_processor

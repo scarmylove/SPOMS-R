@@ -153,7 +153,11 @@ This application is now configured for deployment on Render.com.
    - Add `SECRET_KEY` with a secure value (or leave blank to use default)
    - Add `FLASK_ENV` with value `production` to enable secure cookies
 
-5. **Deploy**
+5. **Use render.yaml if desired**
+   - This repository includes `render.yaml` so Render can use the correct build and start commands automatically
+   - If you prefer manual setup, the steps above still apply
+
+6. **Deploy**
    - Click "Deploy Service"
    - Render will automatically build and start your application
    - Check the logs to confirm successful deployment
